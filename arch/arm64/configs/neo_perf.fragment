@@ -1,0 +1,35 @@
+# Neo OS performance profile for the GKI kernel (ingres, POCO F4 GT).
+# Applied after gki_defconfig (post_defconfig_fragments of //common:kernel_aarch64).
+# Carried over from the Neo 6.6 kernel (arch/arm64/configs/vendor/neo_perf.config).
+
+# Memory and scheduler accounting
+# CONFIG_PAGE_OWNER is not set
+# CONFIG_SCHEDSTATS is not set
+# CONFIG_SLUB_DEBUG is not set
+# CONFIG_DEBUG_MISC is not set
+# CONFIG_DEBUG_MEMORY_INIT is not set
+# CONFIG_BUG_ON_DATA_CORRUPTION is not set
+
+# Hardening with runtime cost (measured on 6.6 with bench/kbench):
+# - CFI_CLANG / SHADOW_CALL_STACK: indirect-call checks and a second stack on every call
+# - INIT_ON_ALLOC_DEFAULT_ON: zeroing every allocation
+# - HARDENED_USERCOPY: bounds check on every user<->kernel copy
+#   (__check_object_size was #5 in the 6.6 AutoFDO profile)
+# - MITIGATE_SPECTRE_BRANCH_HISTORY: branch-history clearing on every kernel entry
+# - RANDOMIZE_KSTACK_OFFSET: random stack offset on every syscall
+# - ARM64_PTR_AUTH_KERNEL: PAC sign/verify of return addresses in every kernel function
+# Userspace pointer authentication stays on. Stack zero-initialization stays on: Qualcomm
+# vendor modules rely on it (IPA passes register-write params with unset fields).
+# CONFIG_CFI_CLANG is not set
+# CONFIG_SHADOW_CALL_STACK is not set
+# CONFIG_INIT_ON_ALLOC_DEFAULT_ON is not set
+# CONFIG_HARDENED_USERCOPY is not set
+# CONFIG_MITIGATE_SPECTRE_BRANCH_HISTORY is not set
+# CONFIG_RANDOMIZE_KSTACK_OFFSET is not set
+# CONFIG_ARM64_PTR_AUTH_KERNEL is not set
+
+# Logging
+CONFIG_CONSOLE_LOGLEVEL_DEFAULT=3
+CONFIG_CONSOLE_LOGLEVEL_QUIET=3
+CONFIG_MESSAGE_LOGLEVEL_DEFAULT=4
+# CONFIG_DEBUG_BUGVERBOSE is not set

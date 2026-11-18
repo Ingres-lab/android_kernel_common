@@ -1,0 +1,41 @@
+# Neo OS device options for the GKI kernel (ingres, POCO F4 GT).
+# Applied after gki_defconfig and neo_perf.fragment. Built-in options from the
+# Neo 6.6 kernel's arch/arm64/configs/vendor/ingres_GKI.config; the Xiaomi
+# drivers themselves are vendor modules (vendor/xiaomi/sm8450 configs/waipio_perf.bzl).
+
+# Networking: BBR congestion control with fq pacing
+CONFIG_TCP_CONG_BBR=y
+CONFIG_DEFAULT_BBR=y
+CONFIG_NET_SCH_FQ=y
+CONFIG_NET_SCH_DEFAULT=y
+CONFIG_DEFAULT_FQ=y
+
+# zram defaults to lz4
+CONFIG_ZRAM_DEF_COMP_LZ4=y
+
+# Containers / CRIU (user namespaces, checkpoint-restore)
+CONFIG_USER_NS=y
+CONFIG_CHECKPOINT_RESTORE=y
+
+# NTFS (read/write) for OTG drives
+CONFIG_NTFS3_FS=y
+CONFIG_NTFS3_LZX_XPRESS=y
+CONFIG_NTFS3_FS_POSIX_ACL=y
+# CIFS is not built in: CIFS=y pulls netfs into the image, but GKI ships
+# netfs as a module (fs/netfs/netfs.ko is in the GKI module list).
+
+# USB tethering over RNDIS (Windows hosts)
+CONFIG_USB_CONFIGFS_RNDIS=y
+
+# Framebuffer console on simplefb, for early boot debugging
+CONFIG_VT=y
+CONFIG_VT_CONSOLE=y
+CONFIG_FB=y
+CONFIG_FB_SIMPLE=y
+CONFIG_FRAMEBUFFER_CONSOLE=y
+CONFIG_FRAMEBUFFER_CONSOLE_DETECT_PRIMARY=y
+CONFIG_FONT_8x16=y
+
+# Menus for the USB DVB / SDR dongle drivers
+CONFIG_MEDIA_DIGITAL_TV_SUPPORT=y
+CONFIG_MEDIA_SDR_SUPPORT=y

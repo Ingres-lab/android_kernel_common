@@ -262,6 +262,11 @@ common_kernel(
     ddk_headers_archive = ":kernel_aarch64_ddk_headers_archive",
     ddk_module_headers = [":all_headers_aarch64"],
     defconfig = "arch/arm64/configs/gki_defconfig",
+    # Neo OS: performance profile and ingres device options on top of gki_defconfig
+    post_defconfig_fragments = [
+        "arch/arm64/configs/neo_perf.fragment",
+        "arch/arm64/configs/neo_ingres.fragment",
+    ],
     extra_dist = [
         ":test_mappings_zip",
         ":tests_zip_arm64",
