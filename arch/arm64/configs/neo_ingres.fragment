@@ -39,3 +39,6 @@ CONFIG_FONT_8x16=y
 # Menus for the USB DVB / SDR dongle drivers
 CONFIG_MEDIA_DIGITAL_TV_SUPPORT=y
 CONFIG_MEDIA_SDR_SUPPORT=y
+# Build only the tuners/frontends the enabled dongle drivers select (otherwise the
+# menus build ~150 frontend modules that the GKI module list does not ship)
+CONFIG_MEDIA_SUBDRV_AUTOSELECT=y
