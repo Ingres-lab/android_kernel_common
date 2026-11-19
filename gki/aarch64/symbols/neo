@@ -1,3 +1,6 @@
 [abi_symbol_list]
   # mt7601u (USB Wi-Fi dongle, vendor_dlkm on ingres)
   firmware_request_cache
+  # rust_binder (binderfs per IPC namespace) with IPC_NS for container support
+  init_ipc_ns
+  put_ipc_ns
