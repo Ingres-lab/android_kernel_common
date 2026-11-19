@@ -31,9 +31,19 @@ preempt-flag-$(CONFIG_PREEMPT_RT)	:= PREEMPT_RT
 build-version = $(or $(KBUILD_BUILD_VERSION), $(build-version-auto))
 build-timestamp = $(or $(KBUILD_BUILD_TIMESTAMP), $(build-timestamp-auto))
 
+# Neo: KBUILD_BUILD_TAG (KBUILD_BUILD_TAG_DEBUG when the neo_debug fragment, detected by
+# PROVE_LOCKING, is applied) is appended after a short date, so a tag of up to ~32 chars
+# still fits the 64-char UTS_VERSION. The date must start with an English weekday:
+# Settings (DeviceInfoUtils) parses "uname -v" as "#N ... <Sun..Sat> ..." and shows
+# "Unavailable" otherwise. E.g. "#1 SMP PREEMPT Thu Nov 19 2026 NEO VORTEX SPECIAL OPTIMIZATION".
+# The date follows SOURCE_DATE_EPOCH (kleaf stamping) so builds stay reproducible.
+neo-build-tag = $(if $(CONFIG_PROVE_LOCKING),$(or $(KBUILD_BUILD_TAG_DEBUG),$(KBUILD_BUILD_TAG)),$(KBUILD_BUILD_TAG))
+neo-build-date = $(shell LC_ALL=C date -u $(if $(SOURCE_DATE_EPOCH),-d @$(SOURCE_DATE_EPOCH)) '+%a %b %-d %Y')
+uts-timestamp = $(if $(neo-build-tag),$(neo-build-date) $(neo-build-tag),$(build-timestamp))
+
 # Maximum length of UTS_VERSION is 64 chars
 filechk_uts_version = \
-	utsver=$$(echo '$(pound)'"$(build-version)" $(smp-flag-y) $(preempt-flag-y) "$(build-timestamp)" | cut -b -64); \
+	utsver=$$(echo '$(pound)'"$(build-version)" $(smp-flag-y) $(preempt-flag-y) "$(uts-timestamp)" | cut -b -64); \
 	echo '$(pound)'define UTS_VERSION \""$${utsver}"\"
 
 #

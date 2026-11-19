@@ -8,3 +8,7 @@ echo 'WARNING: Do not source build.config.common. Instead:
 . ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
 
 KCFLAGS="${KCFLAGS} -D__ANDROID_COMMON_KERNEL__"
+
+# Neo: build tag shown in "uname -v" / Settings (see init/Makefile)
+KBUILD_BUILD_TAG="NEO VORTEX SPECIAL OPTIMIZATION"
+KBUILD_BUILD_TAG_DEBUG="NEO VORTEX DEBUG BUILD"

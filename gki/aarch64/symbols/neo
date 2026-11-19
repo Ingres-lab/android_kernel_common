@@ -4,3 +4,37 @@
   # rust_binder (binderfs per IPC namespace) with IPC_NS for container support
   init_ipc_ns
   put_ipc_ns
+  # RTL-SDR / DVB-T USB sticks (dvb_usb_v2, rtl28xxu, demods) built as vendor modules
+  dvb_dmxdev_init
+  dvb_dmx_init
+  dvb_frontend_detach
+  dvb_net_init
+  dvb_register_adapter
+  dvb_register_frontend
+  dvb_unregister_adapter
+  dvb_unregister_frontend
+  i2c_mux_add_adapter
+  i2c_mux_alloc
+  i2c_mux_del_adapters
+  intlog2
+  rc_allocate_device
+  rc_register_device
+  # (more) RTL-SDR / DVB-T
+  dvb_create_media_graph
+  dvb_dmx_release
+  dvb_dmx_swfilter
+  dvb_dmx_swfilter_204
+  dvb_dmx_swfilter_raw
+  dvb_dmxdev_release
+  dvb_frontend_resume
+  dvb_frontend_suspend
+  dvb_net_release
+  ir_raw_event_store_with_filter
+  rc_free_device
+  rc_unregister_device
+  v4l2_device_disconnect
+  # cifs (vendor module)
+  posix_acl_alloc
+  # dvb_attach() in dvb-usb-rtl28xxu (allowed in build/kernel/abi/symbols.deny for Neo)
+  __symbol_get
+  __symbol_put

@@ -44,6 +44,9 @@
 #define CREATE_TRACE_POINTS
 #include <trace/events/asoc.h>
 
+/* drivers/base/base.h; soc-core is built in (SND_SOC=y) */
+void driver_deferred_probe_trigger(void);
+
 static DEFINE_MUTEX(client_mutex);
 static LIST_HEAD(component_list);
 static LIST_HEAD(unbind_card_list);
@@ -2863,8 +2866,15 @@ err_cleanup:
 
 	mutex_unlock(&client_mutex);
 
-	if (ret == 0)
+	if (ret == 0) {
 		snd_soc_try_rebind_card();
+		/*
+		 * Neo/ingres: vendor codecs (e.g. lpass-cdc) add their component
+		 * outside their own probe, so no driver bind follows to retry a
+		 * sound card that deferred on it. Kick deferred probing here.
+		 */
+		driver_deferred_probe_trigger();
+	}
 
 	return ret;
 }

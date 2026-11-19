@@ -2,7 +2,7 @@
 # Copyright (C) 2021 The Android Open Source Project
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
-load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
+load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "string_flag")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@rules_pkg//pkg:install.bzl", "pkg_install")
@@ -252,6 +252,18 @@ write_file(
     visibility = ["//visibility:private"],
 )
 
+# Neo: kernel profile switch (k612-tools/build612.sh: NEO_PROFILE=debug)
+bool_flag(
+    name = "neo_debug",
+    build_setting_default = False,
+    visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "neo_debug_profile",
+    flag_values = {":neo_debug": "true"},
+)
+
 common_kernel(
     name = "kernel_aarch64",
     outs = DEFAULT_GKI_OUTS,
@@ -263,9 +275,12 @@ common_kernel(
     ddk_headers_archive = ":kernel_aarch64_ddk_headers_archive",
     ddk_module_headers = [":all_headers_aarch64"],
     defconfig = "arch/arm64/configs/gki_defconfig",
-    # Neo OS: performance profile and ingres device options on top of gki_defconfig
-    post_defconfig_fragments = [
-        "arch/arm64/configs/neo_perf.fragment",
+    # Neo OS: performance (default) or debug profile, plus the ingres device options,
+    # on top of gki_defconfig. --//common:neo_debug selects the debug profile.
+    post_defconfig_fragments = select({
+        ":neo_debug_profile": ["arch/arm64/configs/neo_debug.fragment"],
+        "//conditions:default": ["arch/arm64/configs/neo_perf.fragment"],
+    }) + [
         "arch/arm64/configs/neo_ingres.fragment",
     ],
     extra_dist = [
