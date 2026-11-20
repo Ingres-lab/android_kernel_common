@@ -38,3 +38,11 @@
   # dvb_attach() in dvb-usb-rtl28xxu (allowed in build/kernel/abi/symbols.deny for Neo)
   __symbol_get
   __symbol_put
+  # vendor modules (unsigned: only KMI-listed imports are permitted at load time)
+  # msm_sysstats, cifs, rmnet_shs: uid/gid conversion
+  from_kgid
+  from_kgid_munged
+  from_kuid
+  from_kuid_munged
+  make_kgid
+  make_kuid
