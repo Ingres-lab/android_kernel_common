@@ -104,7 +104,7 @@ _ARM64_GKI_MODULES_LIST = [
     # keep sorted
     "arch/arm64/crypto/aes-neon-blk.ko",
     "arch/arm64/geniezone/gzvm.ko",
-    # Neo: no rust_binder on arm64 - ThinLTO + BTF turns CONFIG_RUST off; ingres uses C binder
+    "drivers/android/binder/rust_binder.ko",
     "drivers/char/hw_random/cctrng.ko",
     "drivers/misc/open-dice.ko",
     "drivers/ptp/ptp_kvm.ko",
